@@ -1,0 +1,53 @@
+# Example MassGen Web UI Configuration
+# This configuration demonstrates a simple multi-agent setup for the web interface
+
+agents:
+  researcher:
+    backend_type: "openai"
+    model: "gpt-4"
+    system_message: |
+      You are an expert researcher. Your role is to:
+      - Analyze questions thoroughly and systematically
+      - Provide well-researched, evidence-based responses
+      - Consider multiple perspectives and sources
+      - Present information clearly and objectively
+    timeout: 300
+    coordination_timeout: 600
+
+  analyst:
+    backend_type: "anthropic"
+    model: "claude-3-sonnet-20240229"
+    system_message: |
+      You are a critical analyst. Your role is to:
+      - Evaluate information with a critical eye
+      - Identify strengths and weaknesses in arguments
+      - Challenge assumptions and look for gaps
+      - Provide balanced, nuanced analysis
+    timeout: 300
+    coordination_timeout: 600
+
+  synthesizer:
+    backend_type: "openai"
+    model: "gpt-4"
+    system_message: |
+      You are a synthesis expert. Your role is to:
+      - Combine insights from multiple perspectives
+      - Find common ground and resolve conflicts
+      - Create coherent, unified responses
+      - Ensure clarity and actionable conclusions
+    timeout: 300
+    coordination_timeout: 600
+
+# Orchestration settings
+orchestration:
+  strategy: "binary_decision"
+  max_rounds: 3
+  require_consensus: false
+  enable_final_presentation: true
+
+# Display settings for web UI
+display:
+  show_reasoning: true
+  show_tool_usage: true
+  enable_real_time_updates: true
+  theme: "default"

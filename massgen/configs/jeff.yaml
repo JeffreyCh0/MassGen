@@ -1,0 +1,34 @@
+# Example Gemini configuration for MassGen
+# Usage: uv run python -m massgen.cli --config example_gemini_config.yaml "Your question here"
+
+# Single agent configuration
+agent:
+  id: "sonnet4"
+  backend:
+    type: "claude_code"
+    cwd: "sonnet4_workspace"
+    model: "claude-sonnet-4-20250514"
+
+orchestrator:
+    snapshot_storage: "snapshots"  # Directory to store workspace snapshots
+    agent_temporary_workspace: "temp_workspaces"  # Directory for temporary agent workspaces
+
+# Display configuration
+ui:
+  display_type: "rich_terminal"
+  logging_enabled: true
+
+timeout_settings:
+  orchestrator_timeout_seconds: 10000
+
+# agent:
+#   id: "gpt-5-codex"
+#   backend:
+#     type: "openai"
+#     model: "gpt-5-codex"
+#     text: 
+#       verbosity: "medium"
+#     reasoning:
+#       effort: "medium"
+#       summary: "auto"
+#     enable_web_search: true
